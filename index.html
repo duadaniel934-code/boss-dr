@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>BOSS DR — Pronostics & analyses</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e30;--panel2:#18283d;--gold:#e8b84b;--text:#f5f7fb;--muted:#a8b4c6;--line:#2b3b51;--green:#35c58a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#101827,#1b2b43);border-bottom:1px solid var(--line);padding:18px 20px}
+.wrap{max-width:1050px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:13px;background:var(--gold);color:#111827;display:grid;place-items:center;font-weight:950;font-size:19px}.brand strong{font-size:21px;letter-spacing:1.5px}.brand small{display:block;color:var(--muted);font-size:12px}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}nav a{color:var(--text);text-decoration:none;border:1px solid var(--line);padding:8px 12px;border-radius:9px;font-size:14px}
+.hero{padding:48px 20px 36px;background:radial-gradient(ellipse at top right,#233b5c 0,transparent 55%)}.eyebrow{color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:12px 0}.hero p{color:var(--muted);max-width:650px}.notice{border:1px solid #715b2d;background:#302819;color:#f4d99b;border-radius:12px;padding:12px 14px;margin-top:22px;font-size:13px}
+main{padding:10px 20px 50px}.section{margin:26px 0}.section h2{font-size:22px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}.card h3{margin:0 0 6px}.card p{color:var(--muted);margin:0;font-size:14px}.tag{display:inline-block;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+form{display:grid;gap:10px}input,textarea,select{width:100%;background:#0b1524;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}textarea{min-height:100px;resize:vertical}button{border:0;border-radius:10px;padding:12px 16px;background:var(--gold);color:#151515;font-weight:850;font:inherit;cursor:pointer}button:disabled{opacity:.6}.muted{color:var(--muted);font-size:13px}.status{color:var(--green);min-height:20px}
+footer{border-top:1px solid var(--line);padding:22px 20px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><div class="logo">DR</div><div><strong>BOSS DR</strong><small>PRONOSTICS • ANALYSES • COMMUNAUTÉ</small></div></div>
+  <nav><a href="#accueil">Accueil</a><a href="#montante">Montante</a><a href="#scores">Score exact</a><a href="#tickets">Tickets</a><a href="#questions">Questions</a></nav>
+</div></header>
+<section class="hero" id="accueil"><div class="wrap">
+  <div class="eyebrow">Bienvenue sur BOSS DR</div>
+  <h1>Les pronostics et analyses<br>au même endroit.</h1>
+  <p>Retrouve ici les publications, les tickets et les informations de la communauté BOSS DR.</p>
+  <div class="notice">Les pronostics comportent des risques. Aucun résultat ni gain n'est garanti. Parie uniquement de manière responsable.</div>
+</div></section>
+<main class="wrap">
+  <section class="section grid">
+    <article class="card" id="montante"><span class="tag">Catégorie</span><h3>Montante</h3><p>Retrouve les étapes et les publications de la montante lorsqu'elles seront mises en ligne.</p></article>
+    <article class="card" id="scores"><span class="tag">Catégorie</span><h3>Score exact</h3><p>Les propositions de scores exacts seront affichées dans cet espace.</p></article>
+    <article class="card" id="tickets"><span class="tag">Publications</span><h3>Tickets & pronostics</h3><p>Les tickets et leurs cotes seront publiés ici par l'administration.</p></article>
+  </section>
+  <section class="section">
+    <h2>Comment s'inscrire sur 1xBet ?</h2>
+    <article class="card"><p>Le tutoriel d'inscription sera ajouté ici. Le code promo communiqué pour le projet est <strong>BIAMA88</strong>.</p><p class="muted">Ce bloc sera relié à la vidéo tutorielle lorsque son fichier ou son lien sera intégré.</p></article>
+  </section>
+  <section class="section grid">
+    <article class="card"><h2>Vérification d'identifiant</h2><p class="muted">Le formulaire sécurisé sera activé après la connexion de la base de données.</p></article>
+    <article class="card" id="questions"><h2>Poser une question</h2><p class="muted">L'envoi des questions sera activé après la connexion de la base de données. Seul le propriétaire pourra publier les réponses.</p></article>
+  </section>
+  <section class="section"><article class="card"><h2>Espace Administration</h2><p class="muted">L'accès propriétaire sera ajouté après la configuration sécurisée de l'authentification. Cette page ne contient aucun mot de passe.</p></article></section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> BOSS DR — Pronostics à titre informatif. Jouez de manière responsable.</div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body></html>
