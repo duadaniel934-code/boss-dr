@@ -125,7 +125,36 @@ button,.btn{background:#087d8b;color:#fff;border-radius:13px;font-weight:800}
 <section id="boss-verification-strip"><span class="spark">✨</span><div><b>Vérification du compte</b><small>Envoie ton identifiant pour demander l'accès privé BOSS DR.</small></div><button type="button" id="show-id-form">Ouvrir</button></section>
 </main><div id="boss-promo-dock"><div class="dock-title"><span>CODE PROMO & COMMUNAUTÉ</span><span>BOSS DR</span></div><div class="dock-row"><span class="promo-chip">BIAMA88</span><a href="https://t.me/+OTbSqblfFDU2NjA8" target="_blank" rel="noopener">✈ Rejoindre Telegram</a></div><div id="boss-chat-history" aria-live="polite" style="display:grid;gap:10px;margin:12px 0"></div><form id="boss-chat-compose"><input id="boss-chat-input" type="text" placeholder="Écris ta question…" maxlength="2000" required><button aria-label="Envoyer">➤</button></form></div>
 <footer><div class="wrap">© <span id="year"></span> BOSS DR — Pronostics à titre informatif. Jouez de manière responsable.</div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<script>
+(async()=>{
+async function ensureSupabase(){
+ if(window.supabase?.createClient)return;
+ const urls=[
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js',
+  'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'
+ ];
+ let lastError=null;
+ for(const url of urls){
+  try{
+   await new Promise((resolve,reject)=>{
+    const tag=document.createElement('script');
+    tag.src=url;tag.async=true;
+    tag.onload=resolve;
+    tag.onerror=()=>reject(new Error('Chargement du service de connexion impossible'));
+    document.head.appendChild(tag);
+   });
+   if(window.supabase?.createClient)return;
+  }catch(err){lastError=err;}
+ }
+ throw lastError||new Error('Bibliothèque Supabase indisponible');
+}
+try{await ensureSupabase();}catch(err){
+ document.body.insertAdjacentHTML('afterbegin','<div style="position:fixed;z-index:99999;top:0;left:0;right:0;padding:14px;background:#7f1d1d;color:white;text-align:center;font:600 14px Arial">BOSS DR : chargement du service de connexion impossible. Vérifie ta connexion Internet puis actualise la page.</div>');
+ console.error('BOSS DR SDK:',err);return;
+}
+window.addEventListener('error',e=>console.error('BOSS DR erreur JavaScript:',e.message));
+window.addEventListener('unhandledrejection',e=>console.error('BOSS DR erreur réseau:',e.reason));
+
 // La clé publishable est conçue pour être utilisée dans le navigateur. Ne jamais mettre ici une clé secret/service_role.
 const SUPABASE_URL='https://oplsiqlpwsithwwwyezc.supabase.co';
 const SUPABASE_KEY='sb_publishable_DPzua_pHz9mk1JV9vWgcXw_vJRwNzqu';
@@ -173,4 +202,5 @@ async function sendBossChat(question){const q=String(question||'').trim();if(!q)
 document.querySelectorAll('[data-chat-question]').forEach(b=>b.addEventListener('click',()=>sendBossChat(b.dataset.chatQuestion)));$('#boss-chat-compose').addEventListener('submit',e=>{e.preventDefault();sendBossChat($('#boss-chat-input').value);});
 $('#show-id-form').addEventListener('click',()=>{const f=$('#id-form');f.style.display='grid';f.scrollIntoView({behavior:'smooth',block:'center'});});
 $('#year').textContent=new Date().getFullYear();loadPublic();
+})().catch(err=>{console.error('BOSS DR démarrage impossible:',err);const box=document.createElement('div');box.textContent='BOSS DR rencontre un problème de chargement. Actualise la page ou réessaie avec une connexion Internet stable.';box.style.cssText='position:fixed;z-index:99999;top:0;left:0;right:0;padding:14px;background:#7f1d1d;color:white;text-align:center;font:600 14px Arial';document.body.prepend(box);});
 </script></body></html>
