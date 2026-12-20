@@ -228,7 +228,7 @@ function robotCard(m,kind){const p=m.source_payload||{};const img=(u,n)=>{const 
   const winners=rows.filter(m=>{
    const p=m.source_payload||{};
    if(sub==='score')return m.exact_score_result==='won'||m.score_result==='won';
-   if(sub==='combo')return m.combo_result==='won'||m.combo_ticket?.result==='won'||p.combo_result==='won';
+   if(sub==='combo'){const confirmed=m.combo_result_confirmed_at||m.combo_ticket?.settled_at||null;return (m.combo_result==='won'||m.combo_ticket?.result==='won'||p.combo_result==='won')&&!!confirmed&&(Date.now()-new Date(confirmed).getTime())>=0&&(Date.now()-new Date(confirmed).getTime())<86400000;}
    return m.montante_result==='won'||m.montante_ticket?.result==='won'||p.montante_result==='won';
   }).sort((a,b)=>new Date(b.kickoff||0)-new Date(a.kickoff||0));
   const cards=winners.map(m=>robotCard(m,sub==='score'?'score':sub==='combo'?'combo':'montante')).join('');
